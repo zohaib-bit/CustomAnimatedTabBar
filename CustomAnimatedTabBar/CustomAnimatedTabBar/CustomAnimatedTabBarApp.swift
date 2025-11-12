@@ -2,7 +2,7 @@
 //  CustomAnimatedTabBarApp.swift
 //  CustomAnimatedTabBar
 //
-//  Created by o9tech on 12/11/2025.
+//  Created by Zohaib on 12/11/2025.
 //
 
 import SwiftUI

@@ -2,20 +2,33 @@
 //  ContentView.swift
 //  CustomAnimatedTabBar
 //
-//  Created by o9tech on 12/11/2025.
+//  Created by Zohaib on 12/11/2025.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab: Tab  = .home
+    @Namespace private var animationNamespace
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack(alignment: .bottom){
+            TabView(selection: $selectedTab){
+                Color.blue.opacity(0.4)
+                    .ignoresSafeArea()
+                    .tag(Tab.home)
+                Color.green.opacity(0.4)
+                    .ignoresSafeArea()
+                    .tag(Tab.explore)
+                Color.orange.opacity(0.4)
+                    .ignoresSafeArea()
+                    .tag(Tab.notification)
+                Color.pink.opacity(0.4)
+                    .ignoresSafeArea()
+                    .tag(Tab.profile)
+            }
+            CustomTabBar(selectedTab: $selectedTab, animatedNamespace: animationNamespace)
         }
-        .padding()
     }
 }
 
